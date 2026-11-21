@@ -1,0 +1,19 @@
+@layer components {
+  .schedule {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  /* Цвет можно вынести в константу, если понадобится в других местах */
+  .cancel {
+    width: 100%;
+    padding: 6px 12px;
+    border: 1px solid #e0676f;
+    border-radius: 8px;
+    background: none;
+    font-size: 12px;
+    color: #e0676f;
+    cursor: pointer;
+  }
+}
