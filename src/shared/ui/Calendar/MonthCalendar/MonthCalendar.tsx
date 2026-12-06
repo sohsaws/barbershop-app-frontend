@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { animate, motion, useMotionValue, type PanInfo } from 'motion/react';
-import styles from '../styles/MonthCalendar.module.css';
-import { MonthSwitcher } from '../../../shared/ui/MonthSwitcher/MonthSwitcher';
-import { isSameDay } from '../../../shared/lib/date/isSameDay';
+import styles from './styles/MonthCalendar.module.css';
+import { isSameDay } from '../../../lib/date/isSameDay';
 
 const weekdays = ['ПН', 'ВТ', 'СР', 'ЧТ', 'ПТ', 'СБ', 'ВС'];
 
@@ -66,12 +65,20 @@ function MonthPane({ month, selectedDate, markedKeys, onSelect }: MonthPaneProps
 }
 
 interface MonthCalendarProps {
+  month: Date;
+  onMonthChange: (month: Date) => void;
+  selectedDate: Date;
+  onSelect: (date: Date) => void;
   markedDates?: Date[];
 }
 
-function MonthCalendar({ markedDates = EMPTY_DATES }: MonthCalendarProps) {
-  const [currentMonth, setCurrentMonth] = useState(new Date());
-  const [selectedDate, setSelectedDate] = useState(new Date());
+function MonthCalendar({
+  month: currentMonth,
+  onMonthChange,
+  selectedDate,
+  onSelect,
+  markedDates = EMPTY_DATES,
+}: MonthCalendarProps) {
   const [width, setWidth] = useState(0);
 
   const viewportRef = useRef<HTMLDivElement>(null);
@@ -103,7 +110,7 @@ function MonthCalendar({ markedDates = EMPTY_DATES }: MonthCalendarProps) {
     if (isAnimating.current) return;
     isAnimating.current = true;
     await animate(x, -delta * width, { duration: 0.2, ease: 'easeOut' });
-    setCurrentMonth((prev) => new Date(prev.getFullYear(), prev.getMonth() + delta, 1));
+    onMonthChange(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + delta, 1));
     x.set(0);
     isAnimating.current = false;
   };
@@ -120,12 +127,6 @@ function MonthCalendar({ markedDates = EMPTY_DATES }: MonthCalendarProps) {
 
   return (
     <div className={styles.calendar}>
-      <MonthSwitcher
-        month={currentMonth}
-        onPrev={() => goToMonth(-1)}
-        onNext={() => goToMonth(1)}
-      />
-
       <div className={styles.weekdays}>
         {weekdays.map((weekday, index) => (
           <span
@@ -147,9 +148,9 @@ function MonthCalendar({ markedDates = EMPTY_DATES }: MonthCalendarProps) {
           dragElastic={0.1}
           onDragEnd={handleDragEnd}
         >
-          <MonthPane month={prevMonth} selectedDate={selectedDate} markedKeys={markedKeys} onSelect={setSelectedDate} />
-          <MonthPane month={currentMonth} selectedDate={selectedDate} markedKeys={markedKeys} onSelect={setSelectedDate} />
-          <MonthPane month={nextMonth} selectedDate={selectedDate} markedKeys={markedKeys} onSelect={setSelectedDate} />
+          <MonthPane month={prevMonth} selectedDate={selectedDate} markedKeys={markedKeys} onSelect={onSelect} />
+          <MonthPane month={currentMonth} selectedDate={selectedDate} markedKeys={markedKeys} onSelect={onSelect} />
+          <MonthPane month={nextMonth} selectedDate={selectedDate} markedKeys={markedKeys} onSelect={onSelect} />
         </motion.div>
       </div>
     </div>

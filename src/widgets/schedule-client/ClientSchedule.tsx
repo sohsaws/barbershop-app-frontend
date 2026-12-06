@@ -1,6 +1,7 @@
 import styles from './styles/ClientSchedule.module.css';
-import { WeekStrip } from '../../features/schedule-week-strip';
-import { AppointmentCard } from '../../shared/ui/AppointmentCard/AppointmentCard';
+import { WeekStrip } from '../../shared/ui/Calendar';
+import { ClientAppointmentCard } from '../../entities/appointment';
+import { AppointmentMenu } from './ui/AppointmentMenu';
 
 const appointments = [
   {
@@ -27,14 +28,14 @@ function ClientSchedule() {
       <WeekStrip />
 
       {appointments.map((item) => (
-        <AppointmentCard
+        <ClientAppointmentCard
           key={item.id}
           avatarUrl={item.avatarUrl}
           name={item.name}
           serviceDescription={item.serviceDescription}
           time={item.time}
           duration={item.duration}
-          action={<button type="button" className={styles.cancel}>Отменить</button>}
+          menu={<AppointmentMenu />}
         />
       ))}
     </div>

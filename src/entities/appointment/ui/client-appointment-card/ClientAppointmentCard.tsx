@@ -1,33 +1,32 @@
 import type { ReactNode } from 'react';
-import styles from './styles/AppointmentCard.module.css';
-import { Avatar } from '../Avatar/Avatar';
+import styles from './styles/ClientAppointmentCard.module.css';
+import { Avatar } from '../../../../shared/ui/Avatar/Avatar';
 
-interface AppointmentCardProps {
-  avatarUrl?: string;
+interface ClientAppointmentCardProps {
+  avatarUrl: string;
   name: string;
   serviceDescription: string;
   time: string;
   duration: string;
-  action?: ReactNode;
+  menu?: ReactNode;
 }
 
-function AppointmentCard({
+function ClientAppointmentCard({
   avatarUrl,
   name,
   serviceDescription,
   time,
   duration,
-  action,
-}: AppointmentCardProps) {
+  menu,
+}: ClientAppointmentCardProps) {
   return (
     <div className={styles.card}>
-      {avatarUrl && (
-        <Avatar
-          photo={avatarUrl}
-          alt={name}
-          className={styles.avatar}
-        />
-      )}
+      {menu && <div className={styles.menu}>{menu}</div>}
+      <Avatar
+        photo={avatarUrl}
+        alt={name}
+        className={styles.avatar}
+      />
       <div className={styles.content}>
         <p className={styles.name}>{name}</p>
         <p className={styles.service}>{serviceDescription}</p>
@@ -50,10 +49,10 @@ function AppointmentCard({
           <span className={styles.dot}>•</span>
           <span className={styles.duration}>{duration}</span>
         </div>
-        {action && <div className={styles.action}>{action}</div>}
+        <button type="button" className={styles.write}>Написать</button>
       </div>
     </div>
   );
 }
 
-export { AppointmentCard };
+export { ClientAppointmentCard };
