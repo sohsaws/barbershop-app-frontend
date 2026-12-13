@@ -11,8 +11,8 @@
     display: flex;
     overflow: hidden;
     transition:
-            color .15s cubic-bezier(.4, 0, .2, 1),
-            background-color .15s cubic-bezier(.4, 0, .2, 1);
+      color .15s cubic-bezier(.4, 0, .2, 1),
+      background-color .15s cubic-bezier(.4, 0, .2, 1);
   }
 
   .image {
@@ -22,7 +22,7 @@
   }
 
   .frame svg {
-    color: inherit;
+    color: var(--color-accent);
     stroke: currentColor;
     fill: none;
   }

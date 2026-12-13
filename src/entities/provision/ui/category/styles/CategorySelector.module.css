@@ -31,16 +31,16 @@
   }
 
   .label:is(:where(.input):checked ~ *) {
-    color: white;
-    font-weight: 600;
+    color: var(--color-text-primary);
   }
 
-  .input:checked ~ [data-category-frame] {
+  .input:checked~[data-category-frame] {
     color: rgb(23, 26, 28);
     background-color: #EDC348;
   }
 
-  .input:checked ~ [data-category-frame] svg {
+  .input:checked~[data-category-frame] svg {
+    color: var(--color-bg-card-2);
     stroke: currentColor;
     fill: none;
   }

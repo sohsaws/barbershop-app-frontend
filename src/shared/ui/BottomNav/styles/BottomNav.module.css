@@ -36,15 +36,17 @@
     color: var(--color-accent);
   }
 
-  .activeIcon {
-    background-color: #393323;
+  .icon {
     width: 54px;
     height: 32px;
-    opacity: 1;
-    border-radius: 12px;
     display: flex;
     justify-content: center;
     align-items: center;
+  }
+
+  .activeIcon {
+    background-color: #393323;
+    border-radius: 12px;
   }
 
   .inactive {
