@@ -20,13 +20,9 @@ export function BarberServicesList() {
     isPending,
     error,
   } = useQuery({
-    queryKey: provisionQueryKeys.topFive(profileId),
+    queryKey: provisionQueryKeys.topFive(),
     queryFn: () => {
-      if (!profileId) {
-        throw new Error('Profile is not available');
-      }
-
-      return provisionService.getTopProvisions(profileId);
+      return provisionService.getTopProvisions();
     },
     enabled: Boolean(profileId),
     staleTime: 5 * 60 * 1000,

@@ -20,7 +20,7 @@ export function useCreateProvision() {
           provisionQueryKeys.barberProvisions(userId),
           (previous = []) => [newProvision, ...previous.filter((entry) => entry.id !== newProvision.id)],
         );
-        await queryClient.invalidateQueries({ queryKey: provisionQueryKeys.topFive(userId), exact: true });
+        await queryClient.invalidateQueries({ queryKey: provisionQueryKeys.topFive(), exact: true });
       }
       await queryClient.invalidateQueries({ queryKey: ['provisions'], exact: true });
     },
