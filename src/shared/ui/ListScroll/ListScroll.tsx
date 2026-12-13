@@ -11,12 +11,14 @@ function ListScroll({ children, gap }: Props) {
     const [isDragging, setIsDragging] = useState(false);
     const startX = useRef(0);
     const scrollStart = useRef(0);
+    const moved = useRef(false);
 
     const handlePointerDown = (event: React.PointerEvent) => {
         const container = containerRef.current;
         if (!container) return;
 
         setIsDragging(true);
+        moved.current = false;
         startX.current = event.clientX;
         scrollStart.current = container.scrollLeft;
     }
@@ -27,12 +29,20 @@ function ListScroll({ children, gap }: Props) {
         if (!container) return;
 
         const delta = startX.current - event.clientX;
+        if (Math.abs(delta) > 5) moved.current = true;
         const scale = container.getBoundingClientRect().width / container.offsetWidth || 1;
         container.scrollLeft = scrollStart.current + delta / scale;
     }
 
     const handlePointerUp = () => {
         setIsDragging(false);
+    }
+
+    const handleClickCapture = (event: React.MouseEvent) => {
+        if (!moved.current) return;
+        event.preventDefault();
+        event.stopPropagation();
+        moved.current = false;
     }
 
     return (
@@ -43,6 +53,7 @@ function ListScroll({ children, gap }: Props) {
             onPointerMove={handlePointerMove}
             onPointerUp={handlePointerUp}
             onPointerLeave={handlePointerUp}
+            onClickCapture={handleClickCapture}
             onDragStart={(e) => e.preventDefault()}
             style={{
                 cursor: isDragging ? "grabbing" : "grab",
