@@ -4,7 +4,7 @@ import type { Category, ProvisionResponse, CreateProvisionRequest, PageResponse 
 import { mockApi, useApiMocks } from '@/shared/api/mockApi';
 
 export const provisionService = {
-  getAll: () => useApiMocks ? Promise.resolve(mockApi.provisions()) : api.get<PageResponse<ProvisionResponse>>('/api/provisions').then((res) => res.data.content),
+  getAll: () => useApiMocks ? Promise.resolve(mockApi.provisions()) : api.get<PageResponse<ProvisionResponse>>('/api/provisions/all').then((res) => res.data.content),
   getById: (id: number) => useApiMocks ? Promise.resolve(mockApi.provision(id)) : api.get<ProvisionResponse>(`/api/provisions/${id}`).then((res) => res.data),
   getTopProvisions: () => useApiMocks ? Promise.resolve(mockApi.topProvisions()) : api.get<ProvisionResponse[]>(`/api/provisions/top-five`).then((res) => res.data),
   like: (id: number) => useApiMocks ? Promise.resolve(mockApi.toggleLike(id)) : api.post(`/api/provisions/${id}/like`).then((res) => res.data),
