@@ -8,13 +8,10 @@
     overflow-x: auto;
     overflow-y: hidden;
 
-    /* чтобы карточки не сжимались во flex-контейнере */
     > * {
       flex: 0 0 auto;
     }
 
-    /* если родитель имеет padding 1rem — растягиваем ленту до краёв экрана.
-       Если родителя без padding — удалите эти три строки. */
     margin-inline: -1rem;
     padding-inline: 1rem;
     scroll-padding-inline: 1rem;

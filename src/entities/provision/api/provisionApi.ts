@@ -1,15 +1,35 @@
-
 import { api } from "../../../shared/api/apiClient";
-import type { Category, ProvisionResponse, CreateProvisionRequest, PageResponse } from "../model/types";
+import type {
+  Category,
+  ProvisionResponse,
+  CreateProvisionRequest,
+  PageResponse,
+  BookProvisionRequest
+} from "../model/types";
 import { mockApi, useApiMocks } from '@/shared/api/mockApi';
 
 export const provisionService = {
-  getAll: () => useApiMocks ? Promise.resolve(mockApi.provisions()) : api.get<PageResponse<ProvisionResponse>>('/api/provisions/all').then((res) => res.data.content),
-  getById: (id: number) => useApiMocks ? Promise.resolve(mockApi.provision(id)) : api.get<ProvisionResponse>(`/api/provisions/${id}`).then((res) => res.data),
-  getTopProvisions: () => useApiMocks ? Promise.resolve(mockApi.topProvisions()) : api.get<ProvisionResponse[]>(`/api/provisions/top-five`).then((res) => res.data),
-  like: (id: number) => useApiMocks ? Promise.resolve(mockApi.toggleLike(id)) : api.post(`/api/provisions/${id}/like`).then((res) => res.data),
-  provisionCreate: (newProvision: CreateProvisionRequest) => {
+  getAll: () =>
+      useApiMocks
+          ? Promise.resolve(mockApi.provisions())
+          : api.get<PageResponse<ProvisionResponse>>('/api/provisions/all').then((res) => res.data.content),
 
+  getById: (id: number) =>
+      useApiMocks
+          ? Promise.resolve(mockApi.provision(id))
+          : api.get<ProvisionResponse>(`/api/provisions/${id}`).then((res) => res.data),
+
+  getTopProvisions: () =>
+      useApiMocks
+          ? Promise.resolve(mockApi.topProvisions())
+          : api.get<ProvisionResponse[]>(`/api/provisions/top-five`).then((res) => res.data),
+
+  like: (id: number) =>
+      useApiMocks
+          ? Promise.resolve(mockApi.toggleLike(id))
+          : api.post(`/api/provisions/${id}/like`).then((res) => res.data),
+
+  provisionCreate: (newProvision: CreateProvisionRequest) => {
     const form = new FormData();
 
     form.append('title', newProvision.title);
@@ -20,11 +40,19 @@ export const provisionService = {
     newProvision.images.forEach((file) => form.append('images', file));
 
     return useApiMocks
-      ? Promise.resolve(mockApi.createProvision(newProvision))
-      : api.post<ProvisionResponse>('/api/provisions/create', form).then((res) => res.data)
+        ? Promise.resolve(mockApi.createProvision(newProvision))
+        : api.post<ProvisionResponse>('/api/provisions/create', form).then((res) => res.data);
   },
-}
+
+  bookProvisionSlot: (newProvision: BookProvisionRequest) =>
+      useApiMocks
+          ? Promise.resolve(mockApi.bookProvisionSlot(newProvision.slotId))
+          : api.post(`/api/provision-booking/book`, { slotId: newProvision.slotId }).then((res) => res.data),
+};
 
 export const categoryService = {
-  getAll: () => useApiMocks ? Promise.resolve(mockApi.categories()) : api.get<Category[]>('/api/provision-categories').then((res) => res.data),
-}
+  getAll: () =>
+      useApiMocks
+          ? Promise.resolve(mockApi.categories())
+          : api.get<Category[]>('/api/provision-categories').then((res) => res.data),
+};

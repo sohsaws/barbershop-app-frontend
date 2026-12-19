@@ -53,7 +53,7 @@ export function ProvisionShortCard({
           </div>
 
           <div className={styles.details}>
-            <span className={styles.price}>${price}</span>
+            <span className={styles.price}>Byn{price}</span>
             <span className={styles.link} aria-hidden="true">
               {iconPurpose === 'profile' ? <SquareArrowOutUpRight {...iconClass} /> 
               : iconPurpose=== 'detailes' ? <Pencil {...iconClass} /> 

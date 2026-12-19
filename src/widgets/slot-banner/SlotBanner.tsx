@@ -5,12 +5,17 @@ import { provisionService } from "../../entities/provision/api/provisionApi";
 import { useState } from "react";
 import BookNowButton from "../../shared/ui/Buttons/home-button";
 import ListScroll from "../../shared/ui/ListScroll/ListScroll";
-import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
+import { ChevronLeft, ChevronRight, CalendarX } from "lucide-react";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import DefaultError from "../../shared/ui/DefaultError/DefaultError";
-import { CalendarX } from "lucide-react";
 
-type GroupedSlots = Record<string, Record<string, string[]>>;
+type SlotItem = {
+    id: number;
+    time: string;
+    startTime: string;
+};
+
+type GroupedSlots = Record<string, Record<string, SlotItem[]>>;
 
 function SlotBanner({
                         onClose,
@@ -19,9 +24,10 @@ function SlotBanner({
     onClose: () => void
     provisionId: number
 }) {
+    const queryClient = useQueryClient();
 
     const [selectedDate, setSelectedDate] = useState<string | null>(null);
-    const [selectedTime, setSelectedTime] = useState<string | null>(null);
+    const [selectedSlot, setSelectedSlot] = useState<SlotItem | null>(null);
     const [currentDate, setCurrentDate] = useState(new Date());
 
     const { data: provision, isLoading, error } = useQuery({
@@ -29,6 +35,14 @@ function SlotBanner({
         queryFn: () => provisionService.getById(provisionId),
         staleTime: 2000,
         gcTime: 20000
+    });
+
+    const bookMutation = useMutation({
+        mutationFn: (slotId: number) => provisionService.bookProvisionSlot({ slotId }),
+        onSuccess: () => {
+            queryClient.invalidateQueries({ queryKey: ['provisions', 'free', provisionId] });
+            onClose();
+        },
     });
 
     const freeSlots = provision?.provisionSlots.filter((slot) => slot.available) ?? [];
@@ -45,25 +59,27 @@ function SlotBanner({
         if (!groupedSlots[date]) groupedSlots[date] = {};
         if (!groupedSlots[date][day]) groupedSlots[date][day] = [];
 
-        groupedSlots[date][day].push(
-            dateObject.toLocaleString("en-GB", {
+        groupedSlots[date][day].push({
+            id: slot.id,
+            startTime: slot.startTime,
+            time: dateObject.toLocaleString("en-GB", {
                 hour: '2-digit',
                 minute: '2-digit',
                 hour12: false
-            })
-        );
+            }),
+        });
     });
 
     const prevMonth = () => {
         setCurrentDate((current) => new Date(current.getFullYear(), current.getMonth() - 1));
         setSelectedDate(null);
-        setSelectedTime(null);
+        setSelectedSlot(null);
     };
 
     const nextMonth = () => {
         setCurrentDate((current) => new Date(current.getFullYear(), current.getMonth() + 1));
         setSelectedDate(null);
-        setSelectedTime(null);
+        setSelectedSlot(null);
     };
 
     const currentMonth = currentDate.toLocaleString("en", { month: "long", year: "numeric" });
@@ -122,20 +138,20 @@ function SlotBanner({
                                             <div>
                                                 <p className={styles.fieldLabel}>Date</p>
                                                 <ListScroll gap={12}>
-                                                    {currentDays.map((dateSlot, i) => {
+                                                    {currentDays.map((dateSlot) => {
                                                         const day = dateSlot?.split(' ')[0];
                                                         const weekday = dateSlot?.split(' ')[1];
 
                                                         return (
                                                             <SlotDate
-                                                                key={i}
+                                                                key={dateSlot}
                                                                 slotDate={{
                                                                     label: day,
                                                                     sublabel: weekday,
                                                                     isSelected: selectedDate === dateSlot,
                                                                     onSelect: () => {
                                                                         setSelectedDate(dateSlot);
-                                                                        setSelectedTime(null);
+                                                                        setSelectedSlot(null);
                                                                     },
                                                                 }}
                                                             />
@@ -154,13 +170,13 @@ function SlotBanner({
                                                                     No times left for this date.
                                                                 </p>
                                                             ) : (
-                                                                selectedTimes.map((time, i) => (
+                                                                selectedTimes.map((slot) => (
                                                                     <SlotTime
-                                                                        key={i}
+                                                                        key={slot.id}
                                                                         slotTime={{
-                                                                            label: time,
-                                                                            isSelected: selectedTime === time,
-                                                                            onSelect: () => setSelectedTime(time),
+                                                                            label: slot.time,
+                                                                            isSelected: selectedSlot?.id === slot.id,
+                                                                            onSelect: () => setSelectedSlot(slot),
                                                                         }}
                                                                     />
                                                                 ))
@@ -171,8 +187,20 @@ function SlotBanner({
                                             )}
                                         </div>
 
+                                        {bookMutation.error && (
+                                            <DefaultError text="Failed to book slot" />
+                                        )}
+
                                         <div className={styles.bookButtonContainer}>
-                                            <BookNowButton height={50} text="BOOK" />
+                                            <BookNowButton
+                                                height={50}
+                                                text={bookMutation.isPending ? "BOOKING..." : "BOOK"}
+                                                disabled={!selectedSlot || bookMutation.isPending}
+                                                onClick={() => {
+                                                    if (!selectedSlot) return;
+                                                    bookMutation.mutate(selectedSlot.id);
+                                                }}
+                                            />
                                         </div>
                                     </div>
                                 )}

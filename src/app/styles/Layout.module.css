@@ -8,7 +8,7 @@
     margin-inline: auto;
     display: flex;
     position: relative;
-    overflow: visible !important;
+    overflow: hidden;
   }
 
   .header {

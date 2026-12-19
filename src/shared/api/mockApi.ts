@@ -51,6 +51,20 @@ export const mockApi = {
     mockProvisions = [created, ...mockProvisions];
     return structuredClone(created);
   },
+
+  bookProvisionSlot(slotId: number) {
+    for (const provision of mockProvisions) {
+      const slot = provision.provisionSlots.find((s) => s.id === slotId);
+      if (slot) {
+        if (!slot.available) {
+          throw new Error('Slot is already booked');
+        }
+        slot.available = false;
+        return structuredClone(slot);
+      }
+    }
+    throw new Error('Mock slot was not found');
+  },
 };
 
 export const useApiMocks = import.meta.env.VITE_USE_API_MOCKS === 'true';

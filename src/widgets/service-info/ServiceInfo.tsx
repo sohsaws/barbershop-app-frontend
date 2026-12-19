@@ -54,7 +54,7 @@ function ServiceInfo({ provision }: { provision: ProvisionRequest }) {
 
             <div className={styles.heading}>
                 <h1 className={styles.title}>{provision.title}</h1>
-                <span className={styles.price}>0 $</span>
+                <span className={styles.price}>0 Byn</span>
             </div>
 
             <div

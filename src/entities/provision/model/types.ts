@@ -52,4 +52,6 @@ export interface CreateProvisionRequest {
   slots: CreateProvisionSlotRequest[];
 }
 
-
+export interface BookProvisionRequest {
+  slotId: number;
+}
