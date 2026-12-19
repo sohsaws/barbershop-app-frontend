@@ -13,9 +13,9 @@ import { CalendarX } from "lucide-react";
 type GroupedSlots = Record<string, Record<string, string[]>>;
 
 function SlotBanner({
-    onClose,
-    provisionId
-}: {
+                        onClose,
+                        provisionId
+                    }: {
     onClose: () => void
     provisionId: number
 }) {
@@ -39,10 +39,10 @@ function SlotBanner({
         const dateObject = new Date(slot.startTime);
         if (Number.isNaN(dateObject.getTime())) return;
 
-        const date = dateObject.toLocaleString("en", { month: "long", year: "numeric" }); // "March 2026"
-        const day = dateObject.toLocaleString("en", { weekday: "short", day: "numeric" }).replace(',', ''); // Wed 1
+        const date = dateObject.toLocaleString("en", { month: "long", year: "numeric" });
+        const day = dateObject.toLocaleString("en", { weekday: "short", day: "numeric" }).replace(',', '');
 
-        if (!groupedSlots[date]) groupedSlots[date] = {}
+        if (!groupedSlots[date]) groupedSlots[date] = {};
         if (!groupedSlots[date][day]) groupedSlots[date][day] = [];
 
         groupedSlots[date][day].push(
@@ -70,7 +70,7 @@ function SlotBanner({
     const currentSlots = groupedSlots[currentMonth] ?? {};
     const currentDays = Object.keys(currentSlots);
     const selectedTimes = selectedDate ? currentSlots[selectedDate] ?? [] : [];
-    
+
     return (
         <BottomSheet onClose={onClose}>
             <div className={styles.content}>
@@ -112,14 +112,16 @@ function SlotBanner({
                                     <div className={styles.emptyState}>
                                         <CalendarX size={40} className={styles.emptyIcon} />
                                         <p className={styles.emptyTitle}>No slots available</p>
-                                        <p className={styles.emptyText}>...</p>
+                                        <p className={styles.emptyText}>
+                                            There are no free slots for this month.
+                                        </p>
                                     </div>
                                 ) : (
-                                    <>
-                                        <div>
-                                            <p className={styles.fieldLabel}>Date</p>
-                                            <ListScroll>
-                                                <div className={styles.dates}>
+                                    <div className={styles.jeskaContainer}>
+                                        <div className={styles.scrollArea}>
+                                            <div>
+                                                <p className={styles.fieldLabel}>Date</p>
+                                                <ListScroll gap={12}>
                                                     {currentDays.map((dateSlot, i) => {
                                                         const day = dateSlot?.split(' ')[0];
                                                         const weekday = dateSlot?.split(' ')[1];
@@ -139,40 +141,40 @@ function SlotBanner({
                                                             />
                                                         );
                                                     })}
-                                                </div>
-                                            </ListScroll>
-                                        </div>
+                                                </ListScroll>
+                                            </div>
 
-                                        {selectedDate && (
-                                            <div>
-                                                <p className={styles.fieldLabel}>Time</p>
-                                                <div className={styles.timeScroll}>
-                                                    <div className={styles.times}>
-                                                        {selectedTimes.length === 0 ? (
-                                                            <p className={styles.emptyText}>
-                                                                No times left for this date.
-                                                            </p>
-                                                        ) : (
-                                                            selectedTimes.map((time, i) => (
-                                                                <SlotTime
-                                                                    key={i}
-                                                                    slotTime={{
-                                                                        label: time,
-                                                                        isSelected: selectedTime === time,
-                                                                        onSelect: () => setSelectedTime(time),
-                                                                    }}
-                                                                />
-                                                            ))
-                                                        )}
+                                            {selectedDate && (
+                                                <div>
+                                                    <p className={styles.fieldLabel}>Time</p>
+                                                    <div className={styles.timeScroll}>
+                                                        <div className={styles.times}>
+                                                            {selectedTimes.length === 0 ? (
+                                                                <p className={styles.emptyText}>
+                                                                    No times left for this date.
+                                                                </p>
+                                                            ) : (
+                                                                selectedTimes.map((time, i) => (
+                                                                    <SlotTime
+                                                                        key={i}
+                                                                        slotTime={{
+                                                                            label: time,
+                                                                            isSelected: selectedTime === time,
+                                                                            onSelect: () => setSelectedTime(time),
+                                                                        }}
+                                                                    />
+                                                                ))
+                                                            )}
+                                                        </div>
                                                     </div>
                                                 </div>
-                                            </div>
-                                        )}
-
-                                        <div>
-                                            <BookNowButton text="BOOK" />
+                                            )}
                                         </div>
-                                    </>
+
+                                        <div className={styles.bookButtonContainer}>
+                                            <BookNowButton height={50} text="BOOK" />
+                                        </div>
+                                    </div>
                                 )}
                             </>
                         )}
@@ -180,8 +182,7 @@ function SlotBanner({
                 )}
             </div>
         </BottomSheet>
-    )
-
+    );
 }
 
 export default SlotBanner;

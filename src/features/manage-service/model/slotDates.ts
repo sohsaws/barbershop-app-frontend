@@ -28,7 +28,6 @@ export function createSlot(provisionId: number, date: string, startTime: string,
   const start = new Date(`${date}T${startTime}:00`);
   const end = new Date(`${date}T${endTime}:00`);
   if (!Number.isFinite(start.getTime()) || !Number.isFinite(end.getTime())) return null;
-  // Reject normalized/invalid local dates and nonexistent times at a DST change.
   const matches = (value: Date, time: string) => localDateKey(value) === date
     && `${String(value.getHours()).padStart(2, '0')}:${String(value.getMinutes()).padStart(2, '0')}` === time;
   if (!matches(start, startTime) || !matches(end, endTime)) return null;

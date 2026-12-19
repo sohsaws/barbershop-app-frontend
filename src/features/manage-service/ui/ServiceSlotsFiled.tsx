@@ -71,7 +71,6 @@ export function ServiceSlots({ provisionId, slots, onChange }: ServiceSlotsProps
       setError(validationError);
       return;
     }
-    // A new date goes first; another time keeps its existing date card in place.
     const firstDateIndex = slots.findIndex((entry) => localDateKey(new Date(entry.startTime)) === date);
     const next = [...slots];
     if (firstDateIndex === -1) next.unshift(slot);

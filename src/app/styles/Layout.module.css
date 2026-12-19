@@ -4,11 +4,11 @@
     flex-direction: column;
     width: 100%;
     max-width: var(--width-app);
-    min-height: var(--app-viewport-height);
+    height: var(--app-viewport-height);
     margin-inline: auto;
-    padding-bottom: 4rem;
     display: flex;
     position: relative;
+    overflow: visible !important;
   }
 
   .header {
@@ -24,6 +24,7 @@
     display: flex;
     background-color: var(--color-bg-primary);
     height: 76px !important;
+    flex-shrink: 0;
   }
 
   .brand {
@@ -72,5 +73,8 @@
 
   .main {
     flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    -webkit-overflow-scrolling: touch;
   }
 }

@@ -34,63 +34,58 @@ function Layout() {
   };
 
   return (
-    <div className={styles.page}>
-      <header className={styles.header}>
-        <div className={styles.brand}>
-          {isMainPage ? (
-            <>
-              <Logo />
-              <span className={styles.appName}>Trimly</span>
-            </>
-          ) : (
-            <>
-
-              <button
-                type="button"
-                onClick={handleBack}
-                aria-label="Go back"
-                className={styles.backLink}
-              >
-                <ArrowLeft size={24} />
-              </button>
-              <h1 className={styles.title}>
-                {currentTitle}
-              </h1>
-
-
-            </>
-          )}
-        </div>
-
+      <div className={styles.page}>
+        <header className={styles.header}>
+          <div className={styles.brand}>
+            {isMainPage ? (
+                <>
+                  <Logo />
+                  <span className={styles.appName}>Trimly</span>
+                </>
+            ) : (
+                <>
+                  <button
+                      type="button"
+                      onClick={handleBack}
+                      aria-label="Go back"
+                      className={styles.backLink}
+                  >
+                    <ArrowLeft size={24} />
+                  </button>
+                  <h1 className={styles.title}>
+                    {currentTitle}
+                  </h1>
+                </>
+            )}
+          </div>
 
           <div className={styles.actions}>
             <button
-              type="button"
-              className={styles.actionButton}
-              onClick={() => navigate('/notifications')}
-              aria-label="Notifications"
+                type="button"
+                className={styles.actionButton}
+                onClick={() => navigate('/notifications')}
+                aria-label="Notifications"
             >
               <Bell className={styles.actionIcon} />
             </button>
             <button
-              type="button"
-              className={styles.actionButton}
-              onClick={() => navigate('/settings')}
-              aria-label="Settings"
+                type="button"
+                className={styles.actionButton}
+                onClick={() => navigate('/settings')}
+                aria-label="Settings"
             >
               <Settings className={styles.actionIcon} />
             </button>
           </div>
+        </header>
 
-      </header>
+        <main className={styles.main}>
+          <Outlet />
+        </main>
 
-      <main className={styles.main}>
-        <Outlet />
-      </main>
-
-      <BottomNav />
-      <SocialLinksModal />
-    </div>
+        <BottomNav />
+        <SocialLinksModal />
+      </div>
   )
 }
 

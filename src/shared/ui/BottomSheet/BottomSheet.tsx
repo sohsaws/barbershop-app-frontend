@@ -8,7 +8,6 @@ function scalePointerPosition(point: { x: number; y: number }) {
         getComputedStyle(document.documentElement).getPropertyValue('--ui-scale'),
     ) || 1;
 
-    // Convert pointer coordinates to zoomed layout units for Motion.
     return { x: point.x / scale, y: point.y / scale };
 }
 
