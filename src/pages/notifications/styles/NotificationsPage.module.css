@@ -1,12 +1,146 @@
 .page {
-  display: grid;
+  display: flex;
+  flex-direction: column;
   min-height: calc(var(--app-viewport-height) - 150px);
-  place-items: center;
-  padding: 2rem 1.25rem;
+  padding: 1rem 1.25rem;
   background: var(--color-bg-primary);
+}
+
+.emptyState {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .message {
   color: var(--color-text-secondary);
-  font-size: 0.9rem;
+  font-size: 0.95rem;
+}
+
+.notificationsContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+  max-width: 720px; /* Чтобы на широких экранах карточки не растягивались слишком сильно */
+  margin: 0 auto;
+}
+
+.notificationCard {
+  width: 100%;
+  background: var(--color-bg-card-2);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 14px;
+  padding: 14px 16px;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  cursor: pointer;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, opacity 0.3s ease;
+}
+
+.notificationCard:hover {
+  border-color: rgba(255, 255, 255, 0.18);
+  background: rgba(255, 255, 255, 0.04);
+}
+
+/* Выделение непрочитанного уведомления */
+.notificationCard.unread {
+  border-left: 3px solid var(--color-accent);
+}
+
+/* Анимация при удалении */
+.notificationCard.removing {
+  opacity: 0;
+  transform: translateX(20px);
+}
+
+.iconContainer {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: rgba(255, 193, 7, 0.12); /* Мягкая полупрозрачная подложка вместо жесткого #393323 */
+  padding: 10px;
+  border-radius: 12px;
+  flex-shrink: 0;
+}
+
+.icon {
+  color: var(--color-accent);
+  display: block;
+}
+
+.contentContainer {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.contentContainerUp {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+.title {
+  color: #ffffff;
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.unreadDot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.metaRight {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.date {
+  color: var(--color-text-secondary);
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.removeBtn {
+  background: transparent;
+  border: none;
+  color: var(--color-text-secondary);
+  font-size: 13px;
+  line-height: 1;
+  padding: 4px 6px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.removeBtn:hover,
+.removeBtn:active {
+  background: #e0444a;
+  color: #ffffff;
+}
+
+.description {
+  font-size: 14px;
+  line-height: 1.45;
+  color: var(--color-text-secondary);
+  margin: 0;
+  overflow-wrap: break-word;
+  word-wrap: break-word;
 }

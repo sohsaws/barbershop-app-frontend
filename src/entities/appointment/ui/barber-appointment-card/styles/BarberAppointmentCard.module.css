@@ -18,7 +18,7 @@
 
   .name {
     margin: 0;
-    font-size: 14px;
+    font-size: 18px;
     font-weight: 600;
     color: var(--color-text-primary);
   }
@@ -50,7 +50,7 @@
     margin: 0;
     padding-bottom: 8px;
     border-bottom: 1px solid var(--color-bg-card);
-    font-size: 12px;
+    font-size: 14px;
     font-weight: 500;
     color: var(--color-text-primary);
   }
@@ -87,7 +87,8 @@
 
   .write {
     flex: 1;
-    padding: 10px auto;
+    padding: 16px auto !important;
+    height: 50px;
     border: 1px solid var(--color-accent);
     border-radius: 10px;
     background: none;
@@ -97,14 +98,26 @@
     cursor: pointer;
   }
 
+  .write:hover {
+    background: rgba(237, 195, 72, 0.88);
+    transition: .3s ease;
+    color: black;
+  }
+
   .remove {
-    width: 35px;
-    height: 35px;
-    border: none;
+    width: 50px;
+    height: 50px;
     border-radius: 10px;
-    background-color: #5D1214;
+    /*background-color: #5D1214;*/
     font-size: 16px;
+    border: 1px solid #e0444a;
     color: #e0444a;
     cursor: pointer;
+  }
+
+  .remove:hover {
+    transition: .3s ease;
+    background: #e0444a;
+    color: white;
   }
 }

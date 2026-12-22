@@ -17,6 +17,35 @@
     { "id": 3, "name": "Укладка", "description": "Укладки для любого случая", "image": "https://placehold.co/320x220/4c1d95/ffffff?text=Styling" },
     { "id": 4, "name": "Комплекс", "description": "Стрижка и оформление бороды", "image": "https://placehold.co/320x220/064e3b/ffffff?text=Combo" }
   ],
+  "notifications": [
+    {
+      "id": 1,
+      "title": "Новая запись",
+      "description": "Вы записаны на услугу «Классическая мужская стрижка» на 14 ноября в 10:00.",
+      "read": false,
+      "readDate": null,
+      "createdAt": "2026-11-10T09:00:00",
+      "updatedAt": "2026-11-10T09:00:00"
+    },
+    {
+      "id": 2,
+      "title": "Напоминание о записи",
+      "description": "Напоминаем: завтра в 12:00 у вас «Фейд и текстура».",
+      "read": false,
+      "readDate": null,
+      "createdAt": "2026-11-14T18:00:00",
+      "updatedAt": "2026-11-14T18:00:00"
+    },
+    {
+      "id": 3,
+      "title": "Запись подтверждена",
+      "description": "Барбер подтвердил вашу запись на «Моделирование бороды».",
+      "read": true,
+      "readDate": "2026-11-12T11:30:00",
+      "createdAt": "2026-11-12T11:00:00",
+      "updatedAt": "2026-11-12T11:30:00"
+    }
+  ],
   "provisions": [
     {
       "id": 101,

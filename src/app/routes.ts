@@ -10,6 +10,7 @@ import CreateService from '../pages/barber/services/create/CreateService';
 import NotFoundPage from '../pages/not-found/NotFoundPage';
 import NotificationsPage from '../pages/notifications/NotificationsPage';
 import SettingsPage from '../pages/settings/SettingsPage';
+import NotificationPage from "@/pages/notifications/NotificationPage.tsx";
 
 export const router = createBrowserRouter([
   {
@@ -35,6 +36,10 @@ export const router = createBrowserRouter([
       {
         path: 'settings',
         Component: SettingsPage,
+      },
+      {
+        path: 'notifications/:id',
+        Component: NotificationPage,
       },
       {
         path: 'provisions/:id',

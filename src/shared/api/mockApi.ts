@@ -1,10 +1,12 @@
 import mockData from './mocks/barbershop.json';
 import type { TelegramAuthResponse, UserProfile } from '@/entities/account/model/types';
 import type { Category, CreateProvisionRequest, ProvisionResponse } from '@/entities/provision/model/types';
+import type { NotificationResponse } from '@/entities/notification/model/types';
 
 const mockUser = structuredClone(mockData.user) as UserProfile;
 const mockCategories = structuredClone(mockData.categories) as Category[];
 let mockProvisions = structuredClone(mockData.provisions) as ProvisionResponse[];
+const mockNotifications = structuredClone(mockData.notifications) as NotificationResponse[];
 
 export const mockApi = {
   auth(): TelegramAuthResponse {
@@ -65,6 +67,11 @@ export const mockApi = {
     }
     throw new Error('Mock slot was not found');
   },
+  // notifications(notificationId: number): NotificationResponse {
+  //
+  //
+  // },
+  notifications: () => structuredClone(mockNotifications),
 };
 
 export const useApiMocks = import.meta.env.VITE_USE_API_MOCKS === 'true';

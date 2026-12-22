@@ -2,7 +2,7 @@ import styles from './styles/SlotBanner.module.css';
 import { SlotTime, SlotDate } from "../../entities/provision";
 import { BottomSheet } from "../../shared/ui/BottomSheet/BottomSheet";
 import { provisionService } from "../../entities/provision/api/provisionApi";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import BookNowButton from "../../shared/ui/Buttons/home-button";
 import ListScroll from "../../shared/ui/ListScroll/ListScroll";
 import { ChevronLeft, ChevronRight, CalendarX } from "lucide-react";
@@ -86,6 +86,19 @@ function SlotBanner({
     const currentSlots = groupedSlots[currentMonth] ?? {};
     const currentDays = Object.keys(currentSlots);
     const selectedTimes = selectedDate ? currentSlots[selectedDate] ?? [] : [];
+
+    useEffect(() => {
+        if (currentDays.length === 0) {
+            setSelectedDate(null);
+            setSelectedSlot(null);
+            return;
+        }
+
+        if (!selectedDate || !currentDays.includes(selectedDate)) {
+            setSelectedDate(currentDays[0]);
+            setSelectedSlot(null);
+        }
+    }, [currentDays, selectedDate]);
 
     return (
         <BottomSheet onClose={onClose}>

@@ -1,6 +1,5 @@
 import type { UserProfile } from '../../account';
 
-
 export interface Category {
   id: number;
   name: string;
