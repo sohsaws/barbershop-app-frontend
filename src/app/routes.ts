@@ -11,6 +11,7 @@ import NotFoundPage from '../pages/not-found/NotFoundPage';
 import NotificationsPage from '../pages/notifications/NotificationsPage';
 import SettingsPage from '../pages/settings/SettingsPage';
 import NotificationPage from "@/pages/notifications/NotificationPage.tsx";
+import SearchPage from '../pages/search/SearchPage';
 
 export const router = createBrowserRouter([
   {
@@ -40,6 +41,10 @@ export const router = createBrowserRouter([
       {
         path: 'notifications/:id',
         Component: NotificationPage,
+      },
+      {
+        path: 'search',
+        Component: SearchPage,
       },
       {
         path: 'provisions/:id',

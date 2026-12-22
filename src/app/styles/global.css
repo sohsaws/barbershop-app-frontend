@@ -76,7 +76,9 @@
   --color-bg-card: #2f2f2f;
   --color-accent: #edc348;
   --color-accent-hover: #d9ad38;
+  --color-accent-soft: #393323;
   --color-border: #ffffff;
+  --color-border-subtle: rgb(255 255 255 / 10%);
   --color-text-primary: #f4f4ee;
   --color-text-secondary: #a6aba8;
   --color-text-muted: #a6aba8;
