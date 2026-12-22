@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import styles from '../styles/ClientSchedule.module.css';
 
-function AppointmentMenu() {
+interface AppointmentMenuProps {
+  onWrite: () => void;
+  onCancel: () => void;
+  isCancelling: boolean;
+}
+
+function AppointmentMenu({ onWrite, onCancel, isCancelling }: AppointmentMenuProps) {
   const [isOpen, setIsOpen] = useState(false);
   const rootRef = useRef<HTMLDivElement>(null);
 
@@ -30,7 +36,24 @@ function AppointmentMenu() {
       </button>
       {isOpen && (
         <div className={styles.menuList}>
-          <button type="button" className={styles.cancel}>Отменить</button>
+          <button
+            type="button"
+            className={styles.write}
+            onClick={() => {
+              setIsOpen(false);
+              onWrite();
+            }}
+          >
+            Написать
+          </button>
+          <button
+            type="button"
+            className={styles.cancel}
+            onClick={onCancel}
+            disabled={isCancelling}
+          >
+            Отменить
+          </button>
         </div>
       )}
     </div>

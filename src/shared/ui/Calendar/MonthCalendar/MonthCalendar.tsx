@@ -1,5 +1,5 @@
 import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState } from 'react';
-import { animate, motion, useMotionValue, type PanInfo } from 'motion/react';
+import { animate, motion, useMotionValue, type AnimationPlaybackControls, type PanInfo } from 'motion/react';
 import styles from './styles/MonthCalendar.module.css';
 import { isSameDay } from '../../../lib/date/isSameDay';
 
@@ -89,6 +89,7 @@ const MonthCalendar = forwardRef<MonthCalendarHandle, MonthCalendarProps>(functi
 
   const viewportRef = useRef<HTMLDivElement>(null);
   const isAnimating = useRef(false);
+  const animationRef = useRef<AnimationPlaybackControls | null>(null);
   const x = useMotionValue(0);
 
   const markedKeys = useMemo(
@@ -112,13 +113,25 @@ const MonthCalendar = forwardRef<MonthCalendarHandle, MonthCalendarProps>(functi
     [currentMonth],
   );
 
-  const goToMonth = async (delta: number) => {
-    if (isAnimating.current) return;
-    isAnimating.current = true;
-    await animate(x, -delta * width, { duration: 0.2, ease: 'easeOut' });
-    onMonthChange(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + delta, 1));
-    x.set(0);
-    isAnimating.current = false;
+  const goToMonth = (delta: number) =>
+    new Promise<void>((resolve) => {
+      if (isAnimating.current) return resolve();
+      isAnimating.current = true;
+      animationRef.current = animate(x, -delta * width, {
+        duration: 0.2,
+        ease: 'easeOut',
+        onComplete: () => {
+          onMonthChange(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + delta, 1));
+          x.set(0);
+          isAnimating.current = false;
+          animationRef.current = null;
+          resolve();
+        },
+      });
+    });
+
+  const handleDragStart = () => {
+    if (isAnimating.current) animationRef.current?.complete();
   };
 
   useEffect(() => {
@@ -164,6 +177,7 @@ const MonthCalendar = forwardRef<MonthCalendarHandle, MonthCalendarProps>(functi
           dragMomentum={false}
           dragConstraints={{ left: -width, right: width }}
           dragElastic={0.1}
+          onDragStart={handleDragStart}
           onDragEnd={handleDragEnd}
         >
           <MonthPane month={prevMonth} selectedDate={selectedDate} markedKeys={markedKeys} onSelect={onSelect} />

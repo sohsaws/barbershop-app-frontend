@@ -1,35 +1,36 @@
 import type { ReactNode } from 'react';
-import styles from './styles/ClientAppointmentCard.module.css';
+import styles from './styles/ClientBookingCard.module.css';
 import { Avatar } from '../../../../shared/ui/Avatar/Avatar';
 
-interface ClientAppointmentCardProps {
+interface ClientBookingCardProps {
   avatarUrl: string;
-  name: string;
-  serviceDescription: string;
+  barberName: string;
+  serviceTitle: string;
   time: string;
   duration: string;
   menu?: ReactNode;
 }
 
-function ClientAppointmentCard({
+function ClientBookingCard({
   avatarUrl,
-  name,
-  serviceDescription,
+  barberName,
+  serviceTitle,
   time,
   duration,
   menu,
-}: ClientAppointmentCardProps) {
+}: ClientBookingCardProps) {
   return (
     <div className={styles.card}>
       {menu && <div className={styles.menu}>{menu}</div>}
       <Avatar
         photo={avatarUrl}
-        alt={name}
+        alt={barberName}
         className={styles.avatar}
       />
       <div className={styles.content}>
-        <p className={styles.name}>{name}</p>
-        <p className={styles.service}>{serviceDescription}</p>
+        <p className={styles.name}>{barberName}</p>
+        <p className={styles.service}>{serviceTitle}</p>
+        <div className={styles.divider} />
         <div className={styles.meta}>
           <svg
             className={styles.icon}
@@ -49,10 +50,9 @@ function ClientAppointmentCard({
           <span className={styles.dot}>•</span>
           <span className={styles.duration}>{duration}</span>
         </div>
-        <button type="button" className={styles.write}>Написать</button>
       </div>
     </div>
   );
 }
 
-export { ClientAppointmentCard };
+export { ClientBookingCard };
