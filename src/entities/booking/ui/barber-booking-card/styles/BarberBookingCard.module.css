@@ -1,0 +1,161 @@
+@layer components {
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 16px;
+    border: 1px solid var(--color-bg-card);
+    border-radius: 16px;
+    background-color: var(--color-bg-secondary);
+  }
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .name {
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--color-text-primary);
+  }
+
+  .status {
+    display: inline-flex;
+    align-items: center;
+    padding: 4px 10px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    position: relative;
+    top: 2px;
+  }
+
+  .pending {
+    color: var(--color-text-muted);
+    background-color: var(--color-bg-card-2);
+  }
+
+  .confirmed {
+    color: var(--color-accent);
+    background-color: var(--color-bg-card-2);
+  }
+
+  .completed {
+    color: var(--color-mark);
+    background-color: var(--color-bg-slot);
+  }
+
+  .cancelled {
+    color: var(--color-bg-cancel);
+    background-color: var(--color-bg-card-2);
+  }
+
+  .service {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+  }
+
+  .meta {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-top: 10px;
+    border-top: 1px solid var(--color-bg-card);
+    font-size: 13px;
+    color: var(--color-text-muted);
+  }
+
+  .time {
+    color: var(--color-accent);
+    font-weight: 500;
+  }
+
+  .icon {
+    color: var(--color-accent);
+  }
+
+  .icon {
+    flex-shrink: 0;
+  }
+
+  .dot {
+    opacity: 0.6;
+  }
+
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-top: 6px;
+  }
+
+  .write {
+    flex: 1;
+    height: 40px;
+    border: 1px solid var(--color-accent);
+    border-radius: 10px;
+    background: none;
+    font-size: 14px;
+    color: var(--color-accent);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .write:hover {
+    background-color: var(--color-accent);
+    color: var(--color-bg-primary);
+  }
+
+  .write:active {
+    transform: scale(0.98);
+  }
+
+  .remove {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-bg-cancel);
+    border-radius: 10px;
+    background: none;
+    font-size: 14px;
+    color: var(--color-bg-cancel);
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  }
+
+  .remove:hover:not(:disabled) {
+    background-color: var(--color-bg-cancel);
+    color: var(--color-bg-primary);
+  }
+
+  .remove:active:not(:disabled) {
+    transform: scale(0.95);
+  }
+
+  .remove:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .write,
+    .remove {
+      transition: none;
+    }
+
+    .write:hover,
+    .write:active,
+    .remove:hover:not(:disabled),
+    .remove:active:not(:disabled) {
+      transform: none;
+    }
+  }
+}
